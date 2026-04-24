@@ -1,0 +1,110 @@
+body {
+	background: var(--color-gray000);
+}
+#wrap {
+	width: 100%;
+	max-width: 1920px;
+	margin: 0 auto;
+}
+header {
+	position: sticky;
+	top: 0;
+	max-width: 1200px;
+	height: 80px;
+	margin: 0 auto;
+	z-index: 99;
+	transition: box-shadow .3s ease, background-color .3s ease, transform .3s ease;
+	&::before {
+		content: "";
+		position: absolute;
+		top: 0;
+		left: 50%;
+		bottom: 0;
+		z-index: 0;
+		width: 200%;
+		transform: translateX(-50%);
+		background-color: var(--color-gray000);
+		transition: box-shadow .3s ease, background-color .3s ease;
+	}
+	h1 {
+		position: absolute;
+		top: 25px;
+		left: 0;
+		font-size: 0;
+		a {
+			display: block;
+			img {
+				height: 28px;
+			}
+		}
+	}
+	.gnb_pc {
+		position: absolute;
+		top: 0;
+		right: 0;
+		ul {
+            display: flex;
+			li {
+				position: relative;
+				&:before {
+					content: "";
+					position: absolute;
+					bottom: 22px;
+					left: 50%;
+					transform: translateX(-50%);
+					width: 0%;
+					height: 2px;
+					background: var(--color-primary900);
+					transition: 0.2s all;
+				}
+				&:hover {
+					&:before {
+						content: "";
+						width: 100%;
+					}
+					a {
+						color: var(--color-primary900);
+						font-weight: 500;
+					}
+				}
+				+ {
+					li {
+						margin-left: 40px;
+					}
+				}
+				a {
+					display: block;
+					font-size: 16px;
+					color: #000;
+					line-height: 80px;
+					font-family: 'Lato', sans-serif;
+					font-weight: 500;
+					i {
+						display: inline-block;
+						width: 20px;
+						height: 20px;
+						background: url(/image/icon_insta_blue.png)center no-repeat;
+						background-size: cover;
+						vertical-align: middle;
+						margin-left: 3px;
+						margin-top: -5px;
+					}
+				}
+			}
+		}
+	}
+	.gnb_mo {
+		display: none;
+	}
+}
+header.fixed {
+	max-width: 1200px;
+	height: 80px;
+	margin: 0 auto;
+	width: 100%;
+	left: 0;
+	right: 0;
+	&::before {
+		box-shadow: 0px 3px 5px -2px rgba(0, 0, 0, 0.08);
+	}
+}
